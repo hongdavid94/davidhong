@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Research - Personal Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .page {
+            display: none;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .homepage {
+            text-align: center;
+        }
+
+        .homepage h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .homepage p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .homepage img {
+            max-width: 600px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .empty-page {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-page h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About Me</a></li>
+            <li><a href="#" onclick="showPage('ecog')">Clinical Trials at ECOG-ACRIN</a></li>
+            <li><a href="#" onclick="showPage('scai')">scAI-SNP</a></li>
+            <li><a href="#" onclick="showPage('rmc')">RMC-6236-001</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="page active homepage">
+        <h1>Hi there! Welcome to my website.</h1>
+        <p>Here, I share my cancer research work</p>
+        <img src="https://via.placeholder.com/600x400/3498db/ffffff?text=Cancer+Research" alt="Research placeholder">
+    </div>
+
+    <div id="about" class="page empty-page">
+        <h2>About Me</h2>
+    </div>
+
+    <div id="ecog" class="page empty-page">
+        <h2>Clinical Trials at ECOG-ACRIN</h2>
+    </div>
+
+    <div id="scai" class="page empty-page">
+        <h2>scAI-SNP</h2>
+    </div>
+
+    <div id="rmc" class="page empty-page">
+        <h2>RMC-6236-001</h2>
+    </div>
+
+    <div id="contact" class="page empty-page">
+        <h2>Contact Me</h2>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
